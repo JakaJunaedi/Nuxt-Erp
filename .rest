@@ -1,0 +1,151 @@
+### User Endpoints ###
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "email": "hybird@example.com",
+  "name": "hybird",
+  "password": "password123",
+  "roles": ["HR_STAFF", "HR_MANAGER"]
+}
+
+###
+GET http://localhost:3000/api/users
+Content-Type: application/json
+
+### Get All Users (with filters)
+GET http://localhost:3000/api/users?page=1&limit=10&search=admin
+Content-Type: application/json
+
+###
+GET http://localhost:3000/api/users/a2611150-9a08-4350-bd74-13a2a8ddb437
+Content-Type: application/json
+
+###
+PUT  http://localhost:3000/api/users/f78fa5ef-28e7-46c1-bb10-528eaebb5222
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhMjYxMTE1MC05YTA4LTQzNTAtYmQ3NC0xM2EyYThkZGI0MzciLCJpYXQiOjE3Njg4MDcyODUsImV4cCI6MTc2OTQxMjA4NX0.UPyKZxaC1gaoNOeRnL-fQzrN8ghk0RW2ZUmpYHIqd_c
+
+{
+  "email": "staf2@example.com",
+  "name": "STAF 2",
+  "password": "password123",
+  "roleIds": ["457ac36f-206c-46ec-a7d2-704815932f25"]
+}
+
+###
+DELETE  http://localhost:3000/api/users/6192e7aa-04a6-4498-bdb6-78fd11f1ea3d
+
+### AUTH Endpoints ###
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "usertest@example.com",
+  "name": "Test USER",
+  "password": "password123"
+}
+
+###
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@company.com",
+  "password": "admin123"
+}
+
+###
+GET http://localhost:3000/api/auth/me
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2MjcxNjAzMC0wODdiLTRkZTktYTQ5Zi02MDI5MjNmOGU5YTUiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwibmFtZSI6IkFkbWluIFVzZXIgVXBkYXRlZCIsInJvbGVzIjpbImFkbWluIl0sInBlcm1pc3Npb25zIjpbInVzZXI6cmVhZCIsInVzZXI6d3JpdGUiLCJ1c2VyOmRlbGV0ZSJdLCJpYXQiOjE3Njg3NjcxMzYsImV4cCI6MTc2ODc2ODAzNn0.juc_3zxC6ufm7_-xlAR3rzS24mT17W2q0ZCs9xzeBRc
+
+###
+POST http://localhost:3000/api/auth/logout
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2MjcxNjAzMC0wODdiLTRkZTktYTQ5Zi02MDI5MjNmOGU5YTUiLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwibmFtZSI6IkFkbWluIFVzZXIgVXBkYXRlZCIsInJvbGVzIjpbImFkbWluIl0sInBlcm1pc3Npb25zIjpbInVzZXI6cmVhZCIsInVzZXI6d3JpdGUiLCJ1c2VyOmRlbGV0ZSJdLCJpYXQiOjE3Njg3NjcxMzYsImV4cCI6MTc2ODc2ODAzNn0.juc_3zxC6ufm7_-xlAR3rzS24mT17W2q0ZCs9xzeBRc
+
+### Employee Endpoints ###
+GET http://localhost:3000/api/employees
+Content-Type: application/json
+
+###
+POST http://localhost:3000/api/employees
+Content-Type: application/json
+
+{
+  "employeeCode": "EMP005",
+  "name": "Jakil",
+  "email": "jane.smith@company.com",
+  "phone": "+6281234567890",
+  "status": "ACTIVE",
+  "joinDate": "2024-01-15",
+  "jabatanId": "1ed043ee-adcd-431b-929e-adb3449bc09c",
+  "userId": "c4929951-0cea-41aa-8b10-424dc7eaccb1"
+}
+
+###
+PUT http://localhost:3000/api/employees/65588760-3536-4f80-b71b-6af25c2239a5
+Content-Type: application/json
+
+{
+  "name": "Jane Smith Updated edit",
+  "email": "jane.updated@company.com",
+  "phone": "+6289876543210",
+  "status": "PROBATION",
+  "jabatanId": "1ed043ee-adcd-431b-929e-adb3449bc09c"
+}
+
+###
+PUT http://localhost:3000/api/employees/65588760-3536-4f80-b71b-6af25c2239a5
+Content-Type: application/json
+
+{
+  "status": "RESIGNED",
+  "resignDate": "2024-12-31"
+}
+
+### Endpoint Jabatan ###
+GET http://localhost:3000/api/jabatan
+Content-Type: application/json
+
+###
+POST http://localhost:3000/api/jabatan
+Content-Type: application/json
+
+{
+  "name": "IT Manager",
+  "level": 4
+}
+
+### AUDIT Endpoints ###
+GET http://localhost:3000/api/audit?page=1&limit=20&action=USER_LOGIN&entity=User&userId=65588760-3536-4f80-b71b-6af25c2239a5&startDate=2024-01-01&endDate=2024-12-31
+Content-Type: application/json
+
+###
+GET http://localhost:3000/api/audit
+Content-Type: application/json
+
+###
+GET http://localhost:3000/api/audit/stats?days=7
+Content-Type: application/json
+
+### Role Endpoints ###
+GET http://localhost:3000/api/roles
+Content-Type: application/json
+
+POST http://localhost:3000/api/roles
+Content-Type: application/json
+
+{
+  "name": "DEPARTMENT_MANAGER",
+  "description": "Department level manager access",
+  "permissionIds": [
+    "a680db09-0e59-4ae1-be02-d0b1413625af",
+    "823b4234-0d8a-4b8d-b16f-e7f543e83d89",
+    "2f06417e-83ee-4485-a5fc-776c8ebd3309"
+  ]
+}
+
+### ENdpoint Permission ###
+GET http://localhost:3000/api/permissions

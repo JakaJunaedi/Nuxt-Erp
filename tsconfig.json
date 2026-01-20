@@ -1,0 +1,19 @@
+{
+  // https://nuxt.com/docs/guide/concepts/typescript
+  "extends": "./.nuxt/tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    // Tambahan untuk menghindari error
+    "strict": false,
+    "skipLibCheck": true
+  },
+  // Exclude folders yang tidak perlu di-check TypeScript
+  "exclude": [
+    "node_modules",
+    ".nuxt",
+    ".output",
+    "dist"
+  ]
+}
